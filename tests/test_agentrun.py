@@ -57,8 +57,9 @@ class TestEnvelope(unittest.TestCase):
         self.assertEqual(json.loads(out)["stderr"], "bad")
 
     def test_timeout_returns_124_and_kills(self):
-        rc, out, _ = call(PY, "-c", "import time; time.sleep(30)",
-                          timeout=0.4, max_bytes=500)
+        rc, out, _ = call(
+            PY, "-c", "import time; time.sleep(30)", timeout=0.4, max_bytes=500
+        )
         self.assertEqual(rc, 124)
         env = json.loads(out)
         self.assertTrue(env["timed_out"])

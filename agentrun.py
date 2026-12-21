@@ -10,6 +10,7 @@
 
 不给 --json 时打人读摘要，信封内容一致。
 """
+
 import argparse
 import json
 import locale
@@ -102,7 +103,9 @@ def run(cmd, timeout, max_bytes):
 
 def build_parser():
     p = argparse.ArgumentParser(prog="agentrun.py")
-    p.add_argument("--json", action="store_true", help="强制 JSON（默认失败时也输出 JSON）")
+    p.add_argument(
+        "--json", action="store_true", help="强制 JSON（默认失败时也输出 JSON）"
+    )
     p.add_argument("--timeout", type=float, default=60.0)
     p.add_argument("--max-bytes", type=int, default=8000)
     p.add_argument("cmd", nargs=argparse.REMAINDER)
@@ -113,12 +116,20 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     cmd = args.cmd[1:] if args.cmd[:1] == ["--"] else args.cmd
     if not cmd:
-        print(json.dumps({"exit": 2, "class": "usage", "stderr": "缺命令，用 -- 分隔"},
-                         ensure_ascii=False))
+        print(
+            json.dumps(
+                {"exit": 2, "class": "usage", "stderr": "缺命令，用 -- 分隔"},
+                ensure_ascii=False,
+            )
+        )
         return 2
     if args.max_bytes < 16:
-        print(json.dumps({"exit": 2, "class": "usage", "stderr": "--max-bytes 至少 16"},
-                         ensure_ascii=False))
+        print(
+            json.dumps(
+                {"exit": 2, "class": "usage", "stderr": "--max-bytes 至少 16"},
+                ensure_ascii=False,
+            )
+        )
         return 2
 
     env = run(cmd, args.timeout, args.max_bytes)
